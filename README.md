@@ -1,0 +1,132 @@
+# Between Spikes
+
+**A second later, can a neuron’s voltage still reveal which input came first?**
+
+**Can an earlier recording tell us how readable that history will be?**
+
+**How much of that forecasting ability survives voltage imaging?**
+
+Two simulated neurons can receive the same inputs yet differ in how clearly their voltage reveals the past. We test whether the timing and stability of a cell’s voltage rhythm help explain that difference.
+
+Our goal is open software that compares movies and electrode recordings from the same cells. It would help labs decide how many neurons to image at once while preserving their ability to forecast readability.
+
+[**Explore the four-step demo**](docs/index.html) · [Annotated notebook](reproduce.ipynb) · [Methods and data](METHODS.md)
+
+Download the [HTML file](docs/index.html) and open it in a browser. On GitHub, choose **Download raw file**. The demo runs offline. Each numbered “cell” is a simulated mitral cell from one family of olfactory bulb models. Real movies and simultaneous imaging are proposed experiments.
+
+## 1 · Read the trace
+
+Two sites receive inputs 25 ms apart, in either order. On each test trial a decoder sees just 48 ms of voltage ending one second after stimulation stops. It guesses which input came first. **Readability** is the percentage of correct guesses on held-out trials. Chance is 50%.
+
+Start with **cell 28**. If both input strength and background noise increase fourfold, does the order become easier to recover? Try **cell 33** next.
+
+![One second after stimulation, the quieter setting wins for cell 28, 78.1% to 52.7%. The stronger, noisier setting wins for cell 33, 86.3% to 66.0%.](figures/two-cells.png)
+
+The quieter setting won in 8 of 20 profiles. The stronger, noisier setting won in 12. We selected these examples after inspecting the results. Changing both factors together cannot isolate either effect.
+
+The opening voltage plot in the demo illustrates **early averages** over 64 trials per order. The decoder works on **individual late trials**. Successful decoding tells us that voltage still carries evidence of the past. Waveform shape, spikes and the time since the last local input could all contribute.
+
+## 2 · Test the timing hypothesis
+
+Imagine that two input orders shift a cell’s rhythm to different points in its cycle. A small shift in a steady rhythm might outlast a large shift in one that drifts. We multiply two measurements from separate control simulations at each delay.
+
+- **Separation** measures how differently the two orders shift the rhythm in quiet trials.
+- **Reliability** measures how steadily the rhythm advances in noise without cues.
+
+Their product predicts **timing contrast**, a score from 0 to 1 for how differently the phases cluster under the two input orders. Select **Show largest miss** at 1,000 ms. In cell 39 the predicted contrast was 0.757 and the observed contrast was 0.027. The decoder got 51.6% of trials right. A contrast of 0.757 does not mean 75.7% accuracy.
+
+Does the product also rank the 18 settings by readability? Averaging rank correlations across two delays and 20 profiles gives **0.863** for the product, 0.440 for separation, 0.677 for reliability and 0.755 for drive divided by noise.
+
+In a separate check, we averaged across delays *before* ranking. A model using only drive and noise nearly matched the timing product (0.875 versus 0.882). If the settings alone rank conditions this well, why record voltage?
+
+## 3 · Forecast readability
+
+**The decoder guesses which input came first. A separate model forecasts how often the decoder will be right.** For each input order the voltage models use 64 recordings from 150 to 250 ms after stimulation ends. We check each forecast against mean decoding accuracy at 500 and 1,000 ms on independent trials. We trained the forecasters on 28 profiles and tested them on 20 others.
+
+Keep the drive at **4×** and background noise at **40 pA**. Reveal the forecasts and then the outcome.
+
+| Forecast or outcome | Cell 28 | Cell 33 |
+| --- | ---: | ---: |
+| Stimulus settings alone | 68.9% | 68.9% |
+| Early electrical voltage | 64.1% | 80.5% |
+| Simulated camera at 200 fps and 1 mV | 66.9% | 83.9% |
+| **Observed mean later accuracy** | **55.3%** | **89.1%** |
+
+The settings alone give both cells the same forecast. Early voltage helps distinguish them, although the camera forecast still misses cell 28’s outcome by 11.6 percentage points. Cell 33’s 89.1% is the mean of 91.8% at 500 ms and 86.3% at one second.
+
+## 4 · Test the camera
+
+We average **only the early voltage** into frames and add measurement noise. Each camera setting gets its own fitted model. The later electrical trials stay fixed. This lets us compare forecasts against the same outcome.
+
+### Why are there two percentages?
+
+At 200 fps and 1 mV, the camera’s mean absolute forecast error is **3.177 percentage points** across all 360 cases. We use this same error to answer two questions.
+
+| Question | Starting point | Result |
+| --- | --- | --- |
+| Does the camera help beyond knowing the stimulus settings? | Drive and background noise alone give 5.201 points of error. | **38.9% less error** · (5.201 − 3.177) ÷ 5.201 |
+| How much of the electrical forecast gain survives? | The last voltage and slope give 4.721 points of error. The full electrical trace lowers it to 2.996. | **89.5% of the gain retained** · (4.721 − 3.177) ÷ (4.721 − 2.996) |
+
+The second percentage measures how much of a reduction in forecast error survives. It does not measure the fraction of the original trace recovered, information in bits or direct optical recovery of phase.
+
+### Try cell 42
+
+In **Test the camera**, choose **Try cell 42**. This sets the camera to 200 fps and 1 mV. Hold the drive at 4× and compare three levels of background current noise.
+
+| Noise in the cell | Settings alone | Electrical forecast | Camera forecast | Observed readability |
+| --- | ---: | ---: | ---: | ---: |
+| 10 pA | 85.7% | 70.6% | 67.8% | **94.7%** |
+| 40 pA | 68.9% | 57.2% | 58.2% | **65.8%** |
+| 100 pA | 51.4% | 49.9% | 50.0% | **50.0%** |
+
+At 10 pA the camera forecast misses by 26.94 points. The electrical forecast already falls well short at 70.6%, so much of that error precedes imaging. At 100 pA the decoder averages chance performance, and the camera forecast misses by just 0.03 points before rounding. **A good forecast can predict that the trace will be hard to read.**
+
+Across all 18 settings for cell 42, the camera retains **99.5%** of the electrical gain over the last voltage and slope. Yet settings alone give slightly less error than the camera for this cell (5.037 versus 5.195 points). Both can be true because the comparisons start from different baselines. We chose this illustration after inspecting the results. Across the full test set, the camera improved on settings alone in 18 of 20 profiles.
+
+### How many cells meet the target?
+
+Switch the grid to **Cell count**. Each tile compares one profile’s average errors across all 18 settings. The illustrative target is at least 80% of that profile’s electrical forecast gain.
+
+At 200 fps, raising camera noise from 1 to 4 mV drops the count from **13 to 2 of 19**. At 1,000 fps and 4 mV, **5 of 19** meet the target.
+
+![At 200 fps, raising measurement noise from 1 to 4 mV changes the count from 13 to 2 of 19. At 1,000 fps and 4 mV, 5 meet the target.](figures/profile-retention.png)
+
+The aggregate uses all 20 profiles. Cell 44 had no positive electrical gain, leaving 19 eligible for the count. The profiles were simulated separately. The camera model varies frame rate and measurement noise independently, without a shared photon budget. These counts cannot establish how many cells a microscope can record at once.
+
+## From simulation to the microscope
+
+### How could the software improve imaging?
+
+Some pixels in a voltage movie may track the electrical recording more closely than others. A small shift in timing can also be easier to spot when voltage is rising or falling steeply than near a peak. We will test whether giving those pixels and frames more weight helps us recover useful signals from dimmer recordings. If it works, a lab could spread the same light across more neurons and still forecast which traces will be readable.
+
+The current simulation tests the forecast after averaging voltage into frames and adding noise. Testing this signal extraction method requires real movies.
+
+### What would count as progress?
+
+Coarse waveform features gave 3.119 points of error, close to 2.996 for the full electrical trace. The smaller 10 ms cue-gap test showed an uncertain gain over the last voltage and slope. Whether precise phase is essential remains open.
+
+1. **Test the mechanism.** Pair patch recordings and voltage movies in mouse olfactory bulb slices. Hold the final local pulse fixed. Check ordinary recovery, waveform and spike explanations. Test directly whether the movie preserves electrical timing contrast using known shifts and unchanged signals.
+2. **Compare forecasts.** At equal light exposure, compare pixel averaging, CellMincer and proposed weighting of informative pixels and frames. Score every method against the same independent later electrical trials in new animals.
+3. **Measure useful scale.** Specify a reliability criterion for electrical gain, report exclusions and count cells retaining at least 80% of that gain. The first simultaneous imaging goal is four cells.
+
+## Reproduce the analysis
+
+Use Python 3.12 in an isolated environment. From the repository root run
+
+```sh
+python -m pip install -r requirements.txt
+python -m pip install jupyterlab
+python -m jupyterlab reproduce.ipynb
+```
+
+Choose **Restart Kernel and Run All Cells**. The notebook recomputes statistics, intervals, five figures and the embedded demo results from [four CSV files](data/). It uses saved predictions. The solver, raw trials and fitted models are outside this release.
+
+With standard Python, run `python tools/build_demo.py` to refresh the demo or `python tools/check_release.py` to check the packaged results.
+
+## Credits and reuse
+
+Georgina Estrella Cruz, PhD · [Citation](CITATION.cff) · [Third-party acknowledgments](THIRD_PARTY.md)
+
+The simulations adapt [Rubin and Cleland’s mitral cell model (2006)](https://doi.org/10.1152/jn.00264.2006), shared through [ModelDB 64296](https://modeldb.science/64296). Please also cite [McDougal et al. (2017)](https://doi.org/10.1007/s10827-016-0623-7).
+
+Original code is under [MIT](LICENSE), original numerical simulation data under [CC0 1.0](LICENSES/CC0-1.0.txt) and original text, protocols and figures under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [reuse by component](REUSE.md) for the mixed files and embedded fonts.
