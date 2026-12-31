@@ -10,9 +10,15 @@ Two simulated neurons can receive the same inputs yet differ in how clearly thei
 
 Our goal is open software that compares movies and electrode recordings from the same cells. It would help labs decide how many neurons to image at once while preserving their ability to forecast readability.
 
-[**Explore the four-step demo**](docs/index.html) · [Annotated notebook](reproduce.ipynb) · [Methods and data](METHODS.md)
+### What we found
 
-Download the [HTML file](docs/index.html) and open it in a browser. On GitHub, choose **Download raw file**. The demo runs offline. Each numbered “cell” is a simulated mitral cell from one family of olfactory bulb models. Real movies and simultaneous imaging are proposed experiments.
+Across 20 held-out simulated mitral cells, a small timing shift in a steady rhythm could leave a clearer trace than a larger shift in one that drifted. With inputs 25 ms apart, we forecast mean decoding accuracy at 500 and 1,000 ms. Using repeated 100 ms voltage recordings instead of the last voltage and slope cut mean absolute error from **4.7 to 3.0 percentage points**.
+
+A simulated camera at 200 frames per second with 1 mV of noise per frame retained **89.5% of the electrical forecast improvement overall**. Yet only **13 of 19 eligible cells** retained at least 80% of their own improvement. How many cells could a lab follow together at the same light exposure?
+
+[**Four-step demo**](docs/index.html) · [**Optical mixing in four cells**](docs/optical-mixing.html) · [Annotated notebook](reproduce.ipynb) · [Methods and data](METHODS.md)
+
+**Open either demo offline.** On GitHub, choose an HTML file above, select **Download raw file** and open the saved file in a browser. Each works on its own. Keep both files in the same folder to switch between them. All cells are simulated profiles from one model family. Paired recordings in living cells are proposed experiments.
 
 ## 1 · Read the trace
 
@@ -93,6 +99,24 @@ At 200 fps, raising camera noise from 1 to 4 mV drops the count from **13 to 2 o
 
 The aggregate uses all 20 profiles. Cell 44 had no positive electrical gain, leaving 19 eligible for the count. The profiles were simulated separately. The camera model varies frame rate and measurement noise independently, without a shared photon budget. These counts cannot establish how many cells a microscope can record at once.
 
+## Supplement · When imaging changes who appears to lead
+
+Can a camera preserve a forecast yet give us the wrong impression of how two neurons coordinate? We tested relative timing in a **separate four-cell simulation**. We imposed a known phase offset on two voltage rhythms and let light from all four cells overlap. We measure the phase difference over 100 ms, even when neither cell spikes.
+
+[**Open the optical-mixing demo**](docs/optical-mixing.html) · [How we tested timing](OPTICAL_MIXING.md)
+
+In the opening trial, cell 44 led cell 45 by **1.46 ms**. After mixing and measurement noise, cell 45 appeared to lead by **1.92 ms**. Using a short, patterned illumination sequence to calibrate the overlap restored the correct order, with cell 44 ahead by **0.90 ms**. This example illustrates a reversal. The table summarizes 128 simulated fields with stable calibration, 25% leakage and 100,000 expected detected photoelectrons per nominal cell per 1 ms frame.
+
+| Outcome | Mixed | Coded calibration | One cell at a time |
+| --- | ---: | ---: | ---: |
+| Mean absolute timing error | 0.943 ms | 0.568 ms | 0.567 ms |
+| Shifted pairs mistaken for aligned pairs | 22.1% | 8.3% | 8.2% |
+| Truly aligned pairs recognized | 34.4% | 52.3% | 52.1% |
+
+We used 4,096 shifted and 4,096 aligned trials per setting. A pair counted as aligned within ±0.5 ms. Both calibration methods helped here, with no clear advantage for coding at matched total light dose. Try **4k** in the demo. At that lower signal, separation increased the timing error. An apparent drop in false synchrony can come at the cost of missing real synchrony.
+
+The **89.5%** result above concerns forecasting in individually simulated cells. This supplement asks which cell leads when optical signals overlap. A lab would need to check both outcomes against electrodes before widening the field of view.
+
 ## From simulation to the microscope
 
 ### How could the software improve imaging?
@@ -119,9 +143,15 @@ python -m pip install jupyterlab
 python -m jupyterlab reproduce.ipynb
 ```
 
-Choose **Restart Kernel and Run All Cells**. The notebook recomputes statistics, intervals, five figures and the embedded demo results from [four CSV files](data/). It uses saved predictions. The solver, raw trials and fitted models are outside this release.
+Choose **Restart Kernel and Run All Cells**. The notebook recomputes the main statistics, intervals and five figures from [four CSV files](data/). Its optional final section checks the timing reversal and reference averages using the [supplementary data](data/mixing/). Both demos use saved simulation results. The neuron solver, full trial banks and fitted models are outside this release.
 
-With standard Python, run `python tools/build_demo.py` to refresh the demo or `python tools/check_release.py` to check the packaged results.
+With standard Python 3.12, check both demos without installing the notebook dependencies.
+
+```sh
+python tools/check_release.py
+```
+
+To refresh the embedded data, run `python tools/build_demo.py` for the main demo and `python tools/build_mixing.py` for the supplement.
 
 ## Credits and reuse
 

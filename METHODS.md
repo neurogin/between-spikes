@@ -15,6 +15,10 @@ The timing product in step 2 is a proposed explanation. The models in steps 3 an
 
 The notebook recomputes summary statistics and figures from saved scores. The browser uses a copy of the results embedded by [the build script](tools/build_demo.py). This release omits the underlying simulator, trial arrays and fitted models. It cannot regenerate individual trials or refit the decoders.
 
+### A separate experiment with four cells
+
+The [optical-mixing supplement](OPTICAL_MIXING.md) tests the direction and size of a known phase offset when four simulated cells share a field. It uses a different camera model and a separate set of trials. The single-cell forecasts and their 89.5% retention estimate use only the experiment described below.
+
 ## What counts as a cell?
 
 A cell is a parameter profile in a single family of four-compartment olfactory bulb mitral cell models. The simulations adapt [Rubin and Cleland (2006), ModelDB 64296](https://modeldb.science/64296), *Dynamical mechanisms of odor processing in olfactory bulb mitral cells*. Profiles vary dendritic persistent sodium and potassium conductances and membrane capacitance. We selected profiles with stable spontaneous oscillations, at least 1 mV peak-to-peak and no spikes during screening. Stimulated trials can include spikes.

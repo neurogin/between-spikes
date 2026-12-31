@@ -6,6 +6,7 @@ import math
 from statistics import fmean
 
 from build_demo import HTML, ROOT, read, scores
+from build_mixing import refresh as check_mixing
 
 
 def check(condition, message):
@@ -115,6 +116,14 @@ def main():
     check(sum("image/png" in o.get("data", {}) for o in outputs) == 5, "Missing notebook figure")
     for filename in ("two-cells.png", "profile-retention.png"):
         check((ROOT / "figures" / filename).is_file(), f"Missing README image {filename}")
+    check_mixing(check_only=True)
+    supplement = (ROOT / "docs" / "optical-mixing.html").read_text(encoding="utf-8")
+    check('href="optical-mixing.html"' in html and 'href="index.html#imaging"' in supplement,
+          "Missing navigation between the two demos")
+    version = (ROOT / "CITATION.cff").read_text(encoding="utf-8").split('\nversion: "')[1].split('"')[0]
+    check(all(f"v{version}" in page for page in (html, supplement)), "Demo versions")
+    check(any(c.get("id") == "mixing-check" and c.get("outputs") for c in code),
+          "Missing optical-mixing notebook output")
     print("Release checks passed. The viewer matches the CSVs and the notebook has all outputs.")
 
 

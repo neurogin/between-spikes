@@ -783,6 +783,7 @@ nav a{gap:7px;font-size:14px}
   <div class="scroller"><table><thead><tr><th>Drive</th><th>Noise<br>(pA)</th><th>Endpoint</th><th>Electrical</th><th>Camera</th><th>Observed</th></tr></thead><tbody id="cellRows"></tbody></table></div>
  </details>
 </div>
+<aside class="callout" aria-label="Optical mixing supplement"><strong>Could the camera get the order wrong?</strong> A second simulation tests whether overlapping light changes which cell appears to lead. <a href="optical-mixing.html">Explore optical mixing in four cells →</a></aside>
 <div class="nextStudy">
  <div class="kicker">Proposed validation · Living cells</div>
  <h2>Could a lab widen its field of view?</h2>
@@ -791,7 +792,7 @@ nav a{gap:7px;font-size:14px}
  <ol class="workflow">
   <li><strong>Record the same cells</strong><p>Pair a patch electrode with a voltage indicator in mouse olfactory bulb slices. Hold the final local pulse fixed. Test phase recovery directly with known shifts and unchanged signals.</p></li>
   <li><strong>Compare the forecasts</strong><p>Check recovery, waveform and spike explanations. Score electrode and movie forecasts against the same later electrical trials in new animals.</p></li>
-  <li><strong>Count at equal light exposure</strong><p>Compare pixel averaging, CellMincer and proposed timing-sensitive weighting. Count cells retaining 80% of a reliable electrical gain, then aim to image four together.</p></li>
+  <li><strong>Count at equal light exposure</strong><p>Compare pixel averaging, CellMincer and proposed timing-sensitive weighting. Count cells retaining at least 80% of a reliable electrical gain, then aim to image four together.</p></li>
  </ol>
 </div>
 <div class="end"><a class="prev" href="#voltage"><span class="arrow">←</span> Forecast readability</a><button class="next" id="reset">Start again <span class="arrow">↺</span></button></div>
@@ -803,7 +804,7 @@ nav a{gap:7px;font-size:14px}
 </details>
 </section>
 </main>
-<footer class="wrap"><span>Georgina Estrella Cruz, PhD <span class="wide"> · Between Spikes</span></span><button id="footerNotes">Simulation data · v0.4.0</button></footer>
+<footer class="wrap"><span>Georgina Estrella Cruz, PhD <span class="wide"> · Between Spikes</span></span><button id="footerNotes">Simulation data · v0.5.0</button></footer>
 <dialog id="notes" aria-labelledby="notes-title">
  <div class="row"><h2 id="notes-title">Study notes</h2><button class="btn" id="close">Close ×</button></div>
  <article>
@@ -819,12 +820,14 @@ nav a{gap:7px;font-size:14px}
  <p>First we ask whether recording voltage reduces error compared with knowing the input strength and background noise. Then we ask how much of the full electrical forecast’s advantage over its last voltage and slope survives imaging. The percentage retained measures forecast performance on this task. It cannot tell us how much of the voltage trace or how many bits of information survived.</p>
  <h3>What counts as a cell?</h3><p>Each numbered tile represents a parameter profile of a model. The 80% screen illustrates how one might compare recording settings. The goal is to test that idea on paired electrical and optical data, with a reliable electrical gain and a matched light budget.</p>
  <h3>Check the results</h3>
- <p>The repository includes the executed notebook <b>reproduce.ipynb</b>, the four tables in <b>data/</b> and experimental details in <b>METHODS.md</b>. The notebook checks saved scores. The original neuron solver and trial arrays are outside this release.</p>
+ <p>The main analysis includes the executed notebook <b>reproduce.ipynb</b>, the four tables in <b>data/</b> and experimental details in <b>METHODS.md</b>. The notebook checks saved scores. The original neuron solver and trial arrays are outside this release.</p>
+ <h3>What happens when cells overlap?</h3>
+ <p>The <a href="optical-mixing.html">four-cell supplement</a> tests relative timing in a separate experiment. If you are offline, keep <b>optical-mixing.html</b> next to this file.</p>
  <h3>Credits</h3>
  <p>Georgina Estrella Cruz, PhD · 2026. The simulations adapt <a href="https://doi.org/10.1152/jn.00264.2006" rel="noreferrer" target="_blank">Rubin and Cleland (2006)</a> from <a href="https://modeldb.science/64296" rel="noreferrer" target="_blank">ModelDB 64296</a>. See also <a href="https://doi.org/10.1007/s10827-016-0623-7" rel="noreferrer" target="_blank">McDougal et al. (2017)</a>. The upstream source code is separate. DM Sans and Lora retain their SIL Open Font License 1.1. The font notices and full terms are in this file’s source.</p>
  <!-- release-terms-start -->
  <h3>Reuse</h3>
- <p>The original software is MIT licensed. Original numerical results use <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer" target="_blank">CC0 1.0</a>. Original explanatory text and figures use <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>. Credit Georgina Estrella Cruz, <i>Between Spikes</i> v0.4.0, and indicate changes. Third-party rights remain with their owners.</p>
+ <p>The original software is MIT licensed. Original numerical results use <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer" target="_blank">CC0 1.0</a>. Original explanatory text and figures use <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>. Credit Georgina Estrella Cruz, <i>Between Spikes</i> v0.5.0, and indicate changes. Third-party rights remain with their owners.</p>
  <details class="details"><summary>Software license</summary><pre style="font:13px/1.55 var(--sans);white-space:pre-wrap;overflow-wrap:anywhere">MIT License
 
 Copyright (c) 2026 Georgina Estrella Cruz

@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "Please cite the version used, Rubin and Cleland (2006) and ModelDB. See REUSE.md for the terms for each component."
 title: "Between Spikes — Predicting the trace of input order in simulated mitral cells"
-version: "0.4.0"
+version: "0.5.0"
 type: software
+repository-code: "https://github.com/neurogin/between-spikes"
 license:
   - MIT
   - CC0-1.0
@@ -11,7 +12,7 @@ authors:
   - family-names: Cruz
     given-names: Georgina Estrella
     orcid: "https://orcid.org/0009-0006-7392-189X"
-abstract: "An interactive demonstration and annotated notebook for testing timing predictions, comparing stimulus and voltage forecasts, and counting individual model profiles that retain a specified forecast gain under simulated camera settings."
+abstract: "Two interactive demonstrations and an annotated notebook explore how well simulated voltage recordings forecast later readability and how optical mixing can reverse the apparent order of two cells’ rhythms."
 keywords:
   - computational neuroscience
   - olfactory bulb
