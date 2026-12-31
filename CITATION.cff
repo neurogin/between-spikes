@@ -2,6 +2,10 @@ cff-version: 1.2.0
 message: "Please cite the version used, Rubin and Cleland (2006) and ModelDB. See REUSE.md for the terms for each component."
 title: "Between Spikes — Predicting the trace of input order in simulated mitral cells"
 version: "0.5.0"
+doi: "10.5281/zenodo.25835171"
+date-released: "2026-12-31"
+commit: "c366fed1847c73307ff34b87f3f69ab5c393c7e0"
+url: "https://neurogin.github.io/between-spikes/"
 type: software
 repository-code: "https://github.com/neurogin/between-spikes"
 license:

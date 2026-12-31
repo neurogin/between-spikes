@@ -163,6 +163,10 @@ python tools/check_release.py
 
 To refresh the embedded data, run `python tools/build_demo.py` for the main demo and `python tools/build_mixing.py` for the supplement.
 
+## Cite this version
+
+Cruz, G. E. (2026). *Between Spikes — Predicting the trace of input order in simulated mitral cells* (Version 0.5.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25835171](https://doi.org/10.5281/zenodo.25835171)
+
 ## Credits and reuse
 
 Georgina Estrella Cruz, PhD · [Citation](CITATION.cff) · [Third-party acknowledgments](THIRD_PARTY.md)
