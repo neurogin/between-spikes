@@ -1,6 +1,6 @@
 # Which cell leads when their light overlaps?
 
-[Main study](README.md) · [Open the supplement](docs/optical-mixing.html) · [Annotated notebook](reproduce.ipynb) · [Supplementary tables](data/mixing/)
+[Main study](README.md) · [Open the supplement](https://neurogin.github.io/between-spikes/optical-mixing.html) · [Annotated notebook](reproduce.ipynb) · [Supplementary tables](data/mixing/)
 
 A microscope can collect light from several cells in the same region. If a neighbor contributes enough light, two voltage rhythms may appear closer together in time or even appear in the wrong order. Can a short calibration reveal how to separate the signals?
 

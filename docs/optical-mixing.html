@@ -235,6 +235,9 @@ section{min-width:0}
  th,td{padding:8px 4px;overflow-wrap:anywhere}.panel .menu{gap:12px}
 }
 @media(max-width:440px){header nav{font-size:12px}.brand{font-size:20px;gap:6px}.brand svg{width:28px}header{gap:4px}.panel{padding:14px}.hero{padding:15px}.key{gap:12px}.buttons{gap:4px}button{padding:8px}.figure b{font-size:23px} .num,.caps{letter-spacing:.8px}}
+.sharedGoal{background:#e3f4ef;padding:22px;margin-top:22px;border-radius:12px;border:0}
+.sharedGoal h2{font-size:clamp(24px,3vw,30px);margin-top:0;line-height:1.2}
+.sharedGoal p{max-width:95ch}
 </style>
 </head>
 <body>
@@ -247,8 +250,9 @@ section{min-width:0}
 <noscript>This offline demonstration requires JavaScript. The repository README and notebook report the main results.</noscript>
 <div class="intro">
 <div class="caps">Supplement &nbsp; / &nbsp; Four simulated mitral cells</div>
-<h1>Which cell leads when their light overlaps?</h1>
-<p>We set cell 44’s voltage rhythm 1.46 ms ahead of cell 45’s in the trial below. Light from four cells reaches the camera. Can a brief calibration recover the order when noise and overlap make the wrong cell appear to lead?</p>
+<h1>When we image several neurons together, can we still trust their relative timing?</h1>
+<p>In the <a href="index.html#imaging">forecast demo</a>, coarse features of a single cell’s voltage accounted for most of the forecast improvement. A good forecast could still miss a small timing difference between cells. Here we test that timing directly in a separate four-cell simulation.</p>
+<p>We set cell 44’s rhythm 1.46 ms ahead of cell 45’s. When light from four cells overlaps, can a brief calibration recover which cell leads?</p>
 <nav class="jump" aria-label="Explore this simulation"><a href="#controls">One trial</a><a href="#group">Across 128 fields</a><a href="#independent">Independent cells</a><a href="#assumptions">Methods</a></nav>
 </div>
 <div class="panel" id="controls">
@@ -359,6 +363,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
+</section>
+<section class="sharedGoal">
+<h2>How many neurons can we reliably follow together?</h2>
+<p>We aim to develop open software that compares voltage movies with electrical recordings from the same neurons. Researchers could test how well their recordings preserve both individual neurons’ voltage dynamics and the timing relationships between cells. By comparing imaging and signal extraction methods at the same light exposure, labs could determine how many neurons they can follow while retaining the signals their experiments depend on.</p>
 </section>
 <div class="jump"><a href="#controls">↑ Change the recording settings</a><a href="index.html#imaging">← Return to the forecast demo</a></div>
 <p class="fine">For offline navigation, save both HTML files in the same folder.</p>

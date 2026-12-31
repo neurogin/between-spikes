@@ -6,9 +6,11 @@
 
 **How much of that forecasting ability survives voltage imaging?**
 
+**When we image several neurons together, can we still trust their relative timing?**
+
 Two simulated neurons can receive the same inputs yet differ in how clearly their voltage reveals the past. We test whether the timing and stability of a cell’s voltage rhythm help explain that difference.
 
-Our goal is open software that compares movies and electrode recordings from the same cells. It would help labs decide how many neurons to image at once while preserving their ability to forecast readability.
+The first demo asks which input arrived first. The second asks which cell’s voltage rhythm leads. We use different simulations to test each question.
 
 ### What we found
 
@@ -16,9 +18,9 @@ Across 20 held-out simulated mitral cells, a small timing shift in a steady rhyt
 
 A simulated camera at 200 frames per second with 1 mV of noise per frame retained **89.5% of the electrical forecast improvement overall**. Yet only **13 of 19 eligible cells** retained at least 80% of their own improvement. How many cells could a lab follow together at the same light exposure?
 
-[**Four-step demo**](docs/index.html) · [**Optical mixing in four cells**](docs/optical-mixing.html) · [Annotated notebook](reproduce.ipynb) · [Methods and data](METHODS.md)
+[**Launch the four-step demo**](https://neurogin.github.io/between-spikes/) · [**Explore optical mixing in four cells**](https://neurogin.github.io/between-spikes/optical-mixing.html) · [Annotated notebook](reproduce.ipynb) · [Methods and data](METHODS.md)
 
-**Open either demo offline.** On GitHub, choose an HTML file above, select **Download raw file** and open the saved file in a browser. Each works on its own. Keep both files in the same folder to switch between them. All cells are simulated profiles from one model family. Paired recordings in living cells are proposed experiments.
+**Open either demo offline.** Choose the [forecast HTML file](docs/index.html) or the [optical-mixing HTML file](docs/optical-mixing.html), select **Download raw file** on GitHub and open the saved file in a browser. Each works on its own. Keep both files in the same folder to switch between them. All cells are simulated profiles from one model family. Paired recordings in living cells are proposed experiments.
 
 ## 1 · Read the trace
 
@@ -99,11 +101,15 @@ At 200 fps, raising camera noise from 1 to 4 mV drops the count from **13 to 2 o
 
 The aggregate uses all 20 profiles. Cell 44 had no positive electrical gain, leaving 19 eligible for the count. The profiles were simulated separately. The camera model varies frame rate and measurement noise independently, without a shared photon budget. These counts cannot establish how many cells a microscope can record at once.
 
+**A good forecast can still leave an important question unanswered.**
+
+In our simulations, coarse features of the voltage waveform recovered most of the forecast improvement. A camera could therefore preserve useful predictions even if it missed subtle differences in timing. For researchers studying how neurons coordinate, those differences may be the very signals they need. We designed a separate four-cell simulation to test whether we could recover those timing differences when light from several cells overlaps.
+
 ## Supplement · When imaging changes who appears to lead
 
-Can a camera preserve a forecast yet give us the wrong impression of how two neurons coordinate? We tested relative timing in a **separate four-cell simulation**. We imposed a known phase offset on two voltage rhythms and let light from all four cells overlap. We measure the phase difference over 100 ms, even when neither cell spikes.
+We imposed a known phase offset on two voltage rhythms and let light from all four cells overlap. We measured the phase difference over 100 ms, even when neither cell spiked.
 
-[**Open the optical-mixing demo**](docs/optical-mixing.html) · [How we tested timing](OPTICAL_MIXING.md)
+[**Open the optical-mixing demo**](https://neurogin.github.io/between-spikes/optical-mixing.html) · [How we tested timing](OPTICAL_MIXING.md)
 
 In the opening trial, cell 44 led cell 45 by **1.46 ms**. After mixing and measurement noise, cell 45 appeared to lead by **1.92 ms**. Using a short, patterned illumination sequence to calibrate the overlap restored the correct order, with cell 44 ahead by **0.90 ms**. This example illustrates a reversal. The table summarizes 128 simulated fields with stable calibration, 25% leakage and 100,000 expected detected photoelectrons per nominal cell per 1 ms frame.
 
@@ -132,6 +138,10 @@ Coarse waveform features gave 3.119 points of error, close to 2.996 for the full
 1. **Test the mechanism.** Pair patch recordings and voltage movies in mouse olfactory bulb slices. Hold the final local pulse fixed. Check ordinary recovery, waveform and spike explanations. Test directly whether the movie preserves electrical timing contrast using known shifts and unchanged signals.
 2. **Compare forecasts.** At equal light exposure, compare pixel averaging, CellMincer and proposed weighting of informative pixels and frames. Score every method against the same independent later electrical trials in new animals.
 3. **Measure useful scale.** Specify a reliability criterion for electrical gain, report exclusions and count cells retaining at least 80% of that gain. The first simultaneous imaging goal is four cells.
+
+### How many neurons can we reliably follow together?
+
+We aim to develop open software that compares voltage movies with electrical recordings from the same neurons. Researchers could test how well their recordings preserve both individual neurons’ voltage dynamics and the timing relationships between cells. By comparing imaging and signal extraction methods at the same light exposure, labs could determine how many neurons they can follow while retaining the signals their experiments depend on.
 
 ## Reproduce the analysis
 

@@ -377,6 +377,13 @@ h1:focus{outline:none}
 .inspection .subtle{margin-top:6px}
 .inspection .num{margin-bottom:4px}
 .inspect details{padding-inline:26px}
+.pairQuestion{margin:12px 0 0;font-size:15px;font-weight:700;max-width:62ch}
+.pairQuestion a{text-decoration-thickness:1px;text-underline-offset:3px}
+.callout.bridge{margin:25px 0 0;padding:6px 18px;max-width:95ch;line-height:1.6}
+.bridge p{margin:6px 0}
+.bridge a{font-weight:bold}
+.sharedGoal{margin:22px 0 0;padding:22px;border-radius:12px;background:var(--mint)}
+.sharedGoal p{max-width:95ch;margin:10px 0 0}
 .nextStudy{padding:28px 0 7px}
 .nextStudy>p{max-width:97ch}
 .workflow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:0;counter-reset:stage;margin:22px 0 10px}
@@ -594,6 +601,7 @@ nav a{gap:7px;font-size:14px}
   <div class="kicker">Mitral cell simulations · Voltage imaging</div>
   <h1 id="predict-title" tabindex="-1">Can voltage reveal which input came first?</h1>
   <p class="lede">Two inputs arrive 25 ms apart. Up to a second later, a decoder guesses their order from 48 ms of voltage. Can an early recording tell us how often it will be right? How much of that forecasting ability survives imaging?</p>
+  <p class="pairQuestion"><a href="optical-mixing.html">When we image several neurons together, can we still trust their relative timing?</a></p>
  </div>
  <figure>
   <div class="key"><span>Local input first</span><span>Local input second</span></div>
@@ -783,17 +791,26 @@ nav a{gap:7px;font-size:14px}
   <div class="scroller"><table><thead><tr><th>Drive</th><th>Noise<br>(pA)</th><th>Endpoint</th><th>Electrical</th><th>Camera</th><th>Observed</th></tr></thead><tbody id="cellRows"></tbody></table></div>
  </details>
 </div>
-<aside class="callout" aria-label="Optical mixing supplement"><strong>Could the camera get the order wrong?</strong> A second simulation tests whether overlapping light changes which cell appears to lead. <a href="optical-mixing.html">Explore optical mixing in four cells →</a></aside>
+<aside class="callout bridge" aria-label="Optical mixing supplement">
+ <strong>A good forecast can still leave an important question unanswered.</strong>
+ <p>In our simulations, coarse features of the voltage waveform recovered most of the forecast improvement. A camera could therefore preserve useful predictions even if it missed subtle differences in timing. For researchers studying how neurons coordinate, those differences may be the very signals they need.</p>
+ <p>We designed a separate four-cell simulation to test whether we could recover those timing differences when light from several cells overlaps.</p>
+ <a href="optical-mixing.html">Explore which cell leads when signals overlap →</a>
+</aside>
 <div class="nextStudy">
  <div class="kicker">Proposed validation · Living cells</div>
- <h2>Could a lab widen its field of view?</h2>
+ <h2>What would we test in living cells?</h2>
  <p><strong>How could the software improve imaging?</strong> Some pixels in a voltage movie may track the electrical recording more closely than others. A small shift in timing can also be easier to spot when voltage is rising or falling steeply than near a peak. We will test whether giving those pixels and frames more weight helps us recover useful signals from dimmer recordings. If it works, a lab could spread the same light across more neurons and still forecast which traces will be readable.</p>
  <p>The simulated camera has no pixels. We will need paired movies and electrode traces to test whether weighting improves forecasts and whether the movie captures the timing difference itself.</p>
  <ol class="workflow">
-  <li><strong>Record the same cells</strong><p>Pair a patch electrode with a voltage indicator in mouse olfactory bulb slices. Hold the final local pulse fixed. Test phase recovery directly with known shifts and unchanged signals.</p></li>
+  <li><strong>Record the same cells</strong><p>Pair patch recordings with voltage imaging in mouse olfactory bulb slices. Hold the final local pulse fixed. Use simultaneous electrode recordings from two cells to check whether the movie identifies the correct leader.</p></li>
   <li><strong>Compare the forecasts</strong><p>Check recovery, waveform and spike explanations. Score electrode and movie forecasts against the same later electrical trials in new animals.</p></li>
   <li><strong>Count at equal light exposure</strong><p>Compare pixel averaging, CellMincer and proposed timing-sensitive weighting. Count cells retaining at least 80% of a reliable electrical gain, then aim to image four together.</p></li>
  </ol>
+</div>
+<div class="sharedGoal">
+ <h2>How many neurons can we reliably follow together?</h2>
+ <p>We aim to develop open software that compares voltage movies with electrical recordings from the same neurons. Researchers could test how well their recordings preserve both individual neurons’ voltage dynamics and the timing relationships between cells. By comparing imaging and signal extraction methods at the same light exposure, labs could determine how many neurons they can follow while retaining the signals their experiments depend on.</p>
 </div>
 <div class="end"><a class="prev" href="#voltage"><span class="arrow">←</span> Forecast readability</a><button class="next" id="reset">Start again <span class="arrow">↺</span></button></div>
 <details class="details"><summary>What do the percentages mean?</summary>
